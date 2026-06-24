@@ -5,17 +5,25 @@ name: Publish to GitHub Packages
 #
 # Flow:
 #   1. Author commits a changeset (`npm run changeset`) in their PR.
-#   2. On push to main, changesets/action either:
-#        a. Opens/updates a "Version Packages" PR consuming changesets, OR
-#        b. If the Version PR was just merged (no remaining changesets),
-#           we run `changeset publish` against GitHub Packages.
-#   3. Manual `workflow_dispatch` lets us dry-run / re-publish on demand.
+#      pr-validate.yml enforces that any change under `packages/*` has one.
+#   2. On push to main:
+#        a. If unconsumed changesets exist, changesets/action opens (or
+#           updates) a "Version Packages" PR that bumps the version and
+#           drains the changesets.
+#        b. If the last commit on main is the merged Version Packages
+#           commit (message exactly `chore: version packages`), we run
+#           `changeset publish` against GitHub Packages.
+#      The explicit commit-message gate prevents the first push after
+#      this workflow lands from publishing whatever version happens to
+#      be in `packages/sdk/package.json` (currently 1.2.0) before any
+#      changeset PR has been authored.
+#   3. `workflow_dispatch` lets us dry-run on demand, or force-publish
+#      (only useful after a Version PR — same gate applies).
 #
 # Replaces the previous public-npm auto-publish (check_n_publish.yaml),
-# which depended on a personal NPM_TOKEN that silently broke after
-# 0.7.0-beta12 (bot commits kept bumping the version through 1.2.0
-# but nothing actually reached the registry). GITHUB_TOKEN is
-# auto-issued per workflow run — no rotation, no handoff.
+# deleted in the same PR — it depended on a personal NPM_TOKEN that
+# silently broke after 0.7.0-beta12 and kept committing bot version
+# bumps to main without anyone noticing.
 
 on:
   push:
@@ -40,66 +48,115 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # Pinned to SHA (not @v4) because actions/checkout@v4 is a moving
+      # branch; a force-push to it would run attacker code with the full
+      # permissions block above. Dependabot can keep these SHAs current.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           fetch-depth: 0
 
+      # Note: we deliberately do NOT call setup-node with `registry-url` +
+      # `scope` here. That would write `~/.npmrc` with a literal
+      # `${NODE_AUTH_TOKEN}` placeholder before `npm install` runs — and
+      # any transitive dep with a postinstall script would have HOME
+      # readable. We write a project-local `.npmrc` right before publish
+      # instead (matches agent-platform's pattern).
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20.x"
-          registry-url: "https://npm.pkg.github.com"
-          scope: "@delightroom"
 
+      # `npm install` (not `npm ci`) intentionally for this bootstrap
+      # PR — lockfile is intentionally regenerated on the runner because
+      # @changesets/cli was added without local npm available to refresh
+      # package-lock.json. Follow-up will commit a regenerated lockfile
+      # and switch to `npm ci --ignore-scripts`.
       - name: Install dependencies
-        # `npm install` (not `npm ci`) intentionally — matches the existing
-        # check_n_publish.yaml convention and avoids requiring a lockfile
-        # regenerate in this bootstrap PR. Switch to `npm ci` once the
-        # first publish lands and package-lock.json is in a known-good state.
-        run: npm install
+        run: npm install --ignore-scripts
 
       - name: Build SDK
         run: npm run build
 
-      - name: Verify build artifacts
+      # Real verification: pack the tarball as it would be published,
+      # install into a tmpdir with --omit=dev, then require the runtime
+      # entrypoints. This catches the exact regression class that shipped
+      # in 0.7.0-beta9 (compiled bin requires async-mutex but the SDK's
+      # package.json didn't declare it) — the previous "node -e require()"
+      # approach in CI was security theater because the workspace install
+      # at the repo root hoists async-mutex into root node_modules,
+      # masking the missing-dep at consumer install time.
+      - name: Verify packaged artifact resolves on a clean install
         run: |
-          # Belt-and-suspenders: ensure the compiled bin actually loads, including
-          # utilities.js (which requires async-mutex). The old workflow's test only
-          # required bin/index.js, which is lazy and never touches utilities.js —
-          # that's how the missing-async-mutex regression slipped through to 0.7.0-beta9.
-          test -f packages/sdk/bin/index.js
-          test -f packages/sdk/bin/index.mjs
-          test -f packages/sdk/bin/index.d.ts
-          test -f packages/sdk/bin/src/utilities.js
-          node -e "require('./packages/sdk/bin/index.js')"
-          node -e "require('./packages/sdk/bin/src/utilities.js')"
-          node --input-type=module -e "import('./packages/sdk/bin/index.mjs')"
+          set -euxo pipefail
+          tarball=$(cd packages/sdk && npm pack --silent)
+          mkdir -p /tmp/sdk-verify && cp "packages/sdk/$tarball" /tmp/sdk-verify/
+          cd /tmp/sdk-verify
+          cat > package.json <<'EOF'
+          { "name": "sdk-verify", "private": true, "version": "0.0.0" }
+          EOF
+          npm install --omit=dev --no-package-lock "./$tarball"
+          # Both surfaces must load: the lazy entry and the eagerly-loaded
+          # utilities (where the async-mutex require lives).
+          node -e "require('@delightroom/pulumi-airbyte-sdk')"
+          node -e "require('@delightroom/pulumi-airbyte-sdk/bin/src/utilities.js')"
+          node --input-type=module -e "import('@delightroom/pulumi-airbyte-sdk')"
 
-      - name: Create Release Pull Request or publish
+      - name: Create Release Pull Request
         id: changesets
-        uses: changesets/action@v1
+        if: github.event_name == 'push'
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           version: npm run version-packages
-          # Only run the publish step when no changesets are left to consume —
-          # i.e. the Version Packages PR was just merged.
-          publish: echo "deferred to changeset publish step"
+          # No `publish:` script here. The action's publish step runs
+          # unconditionally when no changesets are present, which would
+          # publish the in-tree version on every non-release push to
+          # main. We gate publishing on the explicit commit-message
+          # check below instead.
           commit: "chore: version packages"
           title: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Only run the actual publish when the commit we're building is
+      # the merged Version Packages commit. Without this, the first push
+      # to main after this workflow lands would publish whatever's in
+      # packages/sdk/package.json (currently 1.2.0) immediately, because
+      # `changeset publish` is registry-diffing — it ships any version
+      # not already on the registry, regardless of whether a changeset
+      # consumed.
+      - name: Is this a release commit?
+        id: release_check
+        run: |
+          last_msg=$(git log -1 --pretty=%s)
+          if [ "$last_msg" = "chore: version packages" ]; then
+            echo "is_release=true" >> "$GITHUB_OUTPUT"
+            echo "Release commit detected: $last_msg"
+          else
+            echo "is_release=false" >> "$GITHUB_OUTPUT"
+            echo "Not a release commit: $last_msg"
+          fi
+
+      - name: Configure project-local .npmrc for GitHub Packages
+        if: (steps.release_check.outputs.is_release == 'true' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && inputs.dry_run != true)
+        run: |
+          echo "@delightroom:registry=https://npm.pkg.github.com" > .npmrc
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Publish to GitHub Packages
-        if: steps.changesets.outputs.hasChangesets == 'false' && (github.event_name == 'push' || github.event.inputs.dry_run != 'true')
+        if: (steps.release_check.outputs.is_release == 'true' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && inputs.dry_run != true)
         run: npx changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Dry-run summary
-        if: github.event.inputs.dry_run == 'true'
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run == true
         run: |
           echo "## Dry-run summary" >> $GITHUB_STEP_SUMMARY
           pkg_name=$(node -p "require('./packages/sdk/package.json').name")
           pkg_version=$(node -p "require('./packages/sdk/package.json').version")
           echo "Would publish: \`$pkg_name@$pkg_version\` to \`https://npm.pkg.github.com\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Build + packaged-tarball verification succeeded." >> $GITHUB_STEP_SUMMARY

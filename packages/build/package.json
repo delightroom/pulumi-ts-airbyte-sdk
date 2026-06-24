@@ -1,5 +1,6 @@
 {
   "name": "pulumi-airbyte-sdk-build",
+  "private": true,
   "main": "index.ts",
   "devDependencies": {
     "@types/node": "^18",

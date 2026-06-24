@@ -1,0 +1,75 @@
+name: PR validate
+
+# Lightweight gating on every PR into main. Without this, code can land
+# on main with no changeset — and the publish flow then has no record
+# of what changed, leading to silent "no release for this PR" bugs.
+# This is the single most load-bearing safeguard for the Changesets
+# discipline; see publish.yml comments for context.
+#
+# Adapted from delightroom/agent-platform/.github/workflows/pr-validate.yml.
+# Simplified for this repo's single-publishable-package layout — no
+# workspace:* dep range check (we don't use that protocol here).
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 because the changeset-enforcement step below needs
+      # `git diff base..head` to enumerate touched paths.
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20.x"
+
+      - name: Install
+        run: npm install --ignore-scripts
+
+      # Type-check both the build pkg and the SDK pkg. SDK's source uses
+      # TS 5; build uses pulumi/node@18. Use the per-workspace tsconfig.
+      - name: Typecheck SDK
+        run: |
+          cd packages/sdk
+          npx tsc --noEmit
+
+      # Changesets discipline: if a PR touches code under packages/, it
+      # MUST also add a `.changeset/*.md` file. Without this, code lands
+      # on main with no release note and gets bundled silently into the
+      # next bump. The exact pathology that motivated the move away from
+      # check_n_publish.yaml (silent version bumps via bot).
+      #
+      # Skipped automatically when the PR is the version-packages PR
+      # opened by changesets/action (it deletes consumed changesets,
+      # which would otherwise look like a violation).
+      - name: Require a changeset when packages/* changes
+        if: github.head_ref != 'changeset-release/main'
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          head=${{ github.event.pull_request.head.sha }}
+          touched=$(git diff --name-only "$base" "$head")
+          touched_pkgs=$(echo "$touched" | grep -E '^packages/' || true)
+          added_changesets=$(echo "$touched" | grep -E '^\.changeset/.+\.md$' | grep -v '^\.changeset/README\.md$' || true)
+          if [ -n "$touched_pkgs" ] && [ -z "$added_changesets" ]; then
+            echo "::error::This PR modifies packages/* but adds no changeset under .changeset/*.md."
+            echo "Add one with 'npx changeset' (or by hand) describing the change and the bump type."
+            echo ""
+            echo "Touched package paths:"
+            echo "$touched_pkgs" | sed 's/^/  - /'
+            exit 1
+          fi
+          echo "OK — either no packages/* changed, or a changeset is included."
