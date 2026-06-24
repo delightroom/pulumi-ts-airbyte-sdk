@@ -1,7 +1,18 @@
 name: Check Provider Updates and Publish
+
+# DEPRECATED — superseded by .github/workflows/publish.yml (Changesets +
+# GitHub Packages). The daily cron is disabled to stop competing version
+# bumps. Kept manual-only as a fallback while the new flow stabilizes;
+# remove this file entirely once Changesets-based publish has shipped
+# at least one release (tracked in follow-up to FD-1768).
+#
+# NOTE: even when triggered manually, the `Publish to npm` step at the
+# bottom is known broken — NPM_TOKEN silently failed after 0.7.0-beta12
+# and the registry never received 0.8.0+. Use the new workflow instead.
+
 on:
-  schedule:
-    - cron: '0 1 * * *'
+  # schedule:
+  #   - cron: '0 1 * * *'   # disabled — superseded by publish.yml
   workflow_dispatch:
 
 jobs:

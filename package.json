@@ -6,9 +6,12 @@
     "generate": "npm run generate -w pulumi-airbyte-sdk-build",
     "build": "npm run build -w @delightroom/pulumi-airbyte-sdk",
     "test": "npm run build && node packages/sdk/test-package.js",
-    "publish": "npm publish -w @delightroom/pulumi-airbyte-sdk"
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.27.0",
     "typescript": "^4.0.0"
   }
 }

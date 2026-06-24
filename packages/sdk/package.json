@@ -21,6 +21,15 @@
         "build": "node build.js",
         "prepublishOnly": "npm run build"
     },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "restricted"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/delightroom/pulumi-ts-airbyte-sdk.git",
+        "directory": "packages/sdk"
+    },
     "devDependencies": {
         "@types/node": "^18",
         "typescript": "^5.0.0"
