@@ -35,22 +35,20 @@ export class Permission extends pulumi.CustomResource {
     /**
      * Requires replacement if changed.
      */
-    public readonly organizationId!: pulumi.Output<string>;
-    public /*out*/ readonly permissionId!: pulumi.Output<string>;
+    declare public readonly organizationId: pulumi.Output<string>;
+    declare public /*out*/ readonly permissionId: pulumi.Output<string>;
     /**
-     * Subset of `PermissionType` (removing `instance_admin`), could be used in public-api. must be one of
-     * ["organization_admin", "organization_editor", "organization_runner", "organization_reader", "organization_member",
-     * "workspace_admin", "workspace_editor", "workspace_runner", "workspace_reader"]
+     * Subset of `PermissionType` (removing <span pulumi-lang-nodejs="`instanceAdmin`" pulumi-lang-dotnet="`InstanceAdmin`" pulumi-lang-go="`instanceAdmin`" pulumi-lang-python="`instance_admin`" pulumi-lang-yaml="`instanceAdmin`" pulumi-lang-java="`instanceAdmin`" pulumi-lang-hcl="`instance_admin`">`instanceAdmin`</span>), could be used in public-api. must be one of [<span pulumi-lang-nodejs=""organizationAdmin"" pulumi-lang-dotnet=""OrganizationAdmin"" pulumi-lang-go=""organizationAdmin"" pulumi-lang-python=""organization_admin"" pulumi-lang-yaml=""organizationAdmin"" pulumi-lang-java=""organizationAdmin"" pulumi-lang-hcl=""organization_admin"">"organizationAdmin"</span>, <span pulumi-lang-nodejs=""organizationEditor"" pulumi-lang-dotnet=""OrganizationEditor"" pulumi-lang-go=""organizationEditor"" pulumi-lang-python=""organization_editor"" pulumi-lang-yaml=""organizationEditor"" pulumi-lang-java=""organizationEditor"" pulumi-lang-hcl=""organization_editor"">"organizationEditor"</span>, <span pulumi-lang-nodejs=""organizationRunner"" pulumi-lang-dotnet=""OrganizationRunner"" pulumi-lang-go=""organizationRunner"" pulumi-lang-python=""organization_runner"" pulumi-lang-yaml=""organizationRunner"" pulumi-lang-java=""organizationRunner"" pulumi-lang-hcl=""organization_runner"">"organizationRunner"</span>, <span pulumi-lang-nodejs=""organizationReader"" pulumi-lang-dotnet=""OrganizationReader"" pulumi-lang-go=""organizationReader"" pulumi-lang-python=""organization_reader"" pulumi-lang-yaml=""organizationReader"" pulumi-lang-java=""organizationReader"" pulumi-lang-hcl=""organization_reader"">"organizationReader"</span>, <span pulumi-lang-nodejs=""organizationMember"" pulumi-lang-dotnet=""OrganizationMember"" pulumi-lang-go=""organizationMember"" pulumi-lang-python=""organization_member"" pulumi-lang-yaml=""organizationMember"" pulumi-lang-java=""organizationMember"" pulumi-lang-hcl=""organization_member"">"organizationMember"</span>, <span pulumi-lang-nodejs=""workspaceAdmin"" pulumi-lang-dotnet=""WorkspaceAdmin"" pulumi-lang-go=""workspaceAdmin"" pulumi-lang-python=""workspace_admin"" pulumi-lang-yaml=""workspaceAdmin"" pulumi-lang-java=""workspaceAdmin"" pulumi-lang-hcl=""workspace_admin"">"workspaceAdmin"</span>, <span pulumi-lang-nodejs=""workspaceEditor"" pulumi-lang-dotnet=""WorkspaceEditor"" pulumi-lang-go=""workspaceEditor"" pulumi-lang-python=""workspace_editor"" pulumi-lang-yaml=""workspaceEditor"" pulumi-lang-java=""workspaceEditor"" pulumi-lang-hcl=""workspace_editor"">"workspaceEditor"</span>, <span pulumi-lang-nodejs=""workspaceRunner"" pulumi-lang-dotnet=""WorkspaceRunner"" pulumi-lang-go=""workspaceRunner"" pulumi-lang-python=""workspace_runner"" pulumi-lang-yaml=""workspaceRunner"" pulumi-lang-java=""workspaceRunner"" pulumi-lang-hcl=""workspace_runner"">"workspaceRunner"</span>, <span pulumi-lang-nodejs=""workspaceReader"" pulumi-lang-dotnet=""WorkspaceReader"" pulumi-lang-go=""workspaceReader"" pulumi-lang-python=""workspace_reader"" pulumi-lang-yaml=""workspaceReader"" pulumi-lang-java=""workspaceReader"" pulumi-lang-hcl=""workspace_reader"">"workspaceReader"</span>]
      */
-    public readonly permissionType!: pulumi.Output<string>;
+    declare public readonly permissionType: pulumi.Output<string>;
     /**
      * Internal Airbyte user ID. Requires replacement if changed.
      */
-    public readonly userId!: pulumi.Output<string>;
+    declare public readonly userId: pulumi.Output<string>;
     /**
      * Requires replacement if changed.
      */
-    public readonly workspaceId!: pulumi.Output<string>;
+    declare public readonly workspaceId: pulumi.Output<string>;
 
     /**
      * Create a Permission resource with the given unique name, arguments, and options.
@@ -65,23 +63,23 @@ export class Permission extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PermissionState | undefined;
-            resourceInputs["organizationId"] = state ? state.organizationId : undefined;
-            resourceInputs["permissionId"] = state ? state.permissionId : undefined;
-            resourceInputs["permissionType"] = state ? state.permissionType : undefined;
-            resourceInputs["userId"] = state ? state.userId : undefined;
-            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["organizationId"] = state?.organizationId;
+            resourceInputs["permissionId"] = state?.permissionId;
+            resourceInputs["permissionType"] = state?.permissionType;
+            resourceInputs["userId"] = state?.userId;
+            resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
             const args = argsOrState as PermissionArgs | undefined;
-            if ((!args || args.permissionType === undefined) && !opts.urn) {
+            if (args?.permissionType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'permissionType'");
             }
-            if ((!args || args.userId === undefined) && !opts.urn) {
+            if (args?.userId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'userId'");
             }
-            resourceInputs["organizationId"] = args ? args.organizationId : undefined;
-            resourceInputs["permissionType"] = args ? args.permissionType : undefined;
-            resourceInputs["userId"] = args ? args.userId : undefined;
-            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
+            resourceInputs["organizationId"] = args?.organizationId;
+            resourceInputs["permissionType"] = args?.permissionType;
+            resourceInputs["userId"] = args?.userId;
+            resourceInputs["workspaceId"] = args?.workspaceId;
             resourceInputs["permissionId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -96,22 +94,20 @@ export interface PermissionState {
     /**
      * Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
-    permissionId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
+    permissionId?: pulumi.Input<string | undefined>;
     /**
-     * Subset of `PermissionType` (removing `instance_admin`), could be used in public-api. must be one of
-     * ["organization_admin", "organization_editor", "organization_runner", "organization_reader", "organization_member",
-     * "workspace_admin", "workspace_editor", "workspace_runner", "workspace_reader"]
+     * Subset of `PermissionType` (removing <span pulumi-lang-nodejs="`instanceAdmin`" pulumi-lang-dotnet="`InstanceAdmin`" pulumi-lang-go="`instanceAdmin`" pulumi-lang-python="`instance_admin`" pulumi-lang-yaml="`instanceAdmin`" pulumi-lang-java="`instanceAdmin`" pulumi-lang-hcl="`instance_admin`">`instanceAdmin`</span>), could be used in public-api. must be one of [<span pulumi-lang-nodejs=""organizationAdmin"" pulumi-lang-dotnet=""OrganizationAdmin"" pulumi-lang-go=""organizationAdmin"" pulumi-lang-python=""organization_admin"" pulumi-lang-yaml=""organizationAdmin"" pulumi-lang-java=""organizationAdmin"" pulumi-lang-hcl=""organization_admin"">"organizationAdmin"</span>, <span pulumi-lang-nodejs=""organizationEditor"" pulumi-lang-dotnet=""OrganizationEditor"" pulumi-lang-go=""organizationEditor"" pulumi-lang-python=""organization_editor"" pulumi-lang-yaml=""organizationEditor"" pulumi-lang-java=""organizationEditor"" pulumi-lang-hcl=""organization_editor"">"organizationEditor"</span>, <span pulumi-lang-nodejs=""organizationRunner"" pulumi-lang-dotnet=""OrganizationRunner"" pulumi-lang-go=""organizationRunner"" pulumi-lang-python=""organization_runner"" pulumi-lang-yaml=""organizationRunner"" pulumi-lang-java=""organizationRunner"" pulumi-lang-hcl=""organization_runner"">"organizationRunner"</span>, <span pulumi-lang-nodejs=""organizationReader"" pulumi-lang-dotnet=""OrganizationReader"" pulumi-lang-go=""organizationReader"" pulumi-lang-python=""organization_reader"" pulumi-lang-yaml=""organizationReader"" pulumi-lang-java=""organizationReader"" pulumi-lang-hcl=""organization_reader"">"organizationReader"</span>, <span pulumi-lang-nodejs=""organizationMember"" pulumi-lang-dotnet=""OrganizationMember"" pulumi-lang-go=""organizationMember"" pulumi-lang-python=""organization_member"" pulumi-lang-yaml=""organizationMember"" pulumi-lang-java=""organizationMember"" pulumi-lang-hcl=""organization_member"">"organizationMember"</span>, <span pulumi-lang-nodejs=""workspaceAdmin"" pulumi-lang-dotnet=""WorkspaceAdmin"" pulumi-lang-go=""workspaceAdmin"" pulumi-lang-python=""workspace_admin"" pulumi-lang-yaml=""workspaceAdmin"" pulumi-lang-java=""workspaceAdmin"" pulumi-lang-hcl=""workspace_admin"">"workspaceAdmin"</span>, <span pulumi-lang-nodejs=""workspaceEditor"" pulumi-lang-dotnet=""WorkspaceEditor"" pulumi-lang-go=""workspaceEditor"" pulumi-lang-python=""workspace_editor"" pulumi-lang-yaml=""workspaceEditor"" pulumi-lang-java=""workspaceEditor"" pulumi-lang-hcl=""workspace_editor"">"workspaceEditor"</span>, <span pulumi-lang-nodejs=""workspaceRunner"" pulumi-lang-dotnet=""WorkspaceRunner"" pulumi-lang-go=""workspaceRunner"" pulumi-lang-python=""workspace_runner"" pulumi-lang-yaml=""workspaceRunner"" pulumi-lang-java=""workspaceRunner"" pulumi-lang-hcl=""workspace_runner"">"workspaceRunner"</span>, <span pulumi-lang-nodejs=""workspaceReader"" pulumi-lang-dotnet=""WorkspaceReader"" pulumi-lang-go=""workspaceReader"" pulumi-lang-python=""workspace_reader"" pulumi-lang-yaml=""workspaceReader"" pulumi-lang-java=""workspaceReader"" pulumi-lang-hcl=""workspace_reader"">"workspaceReader"</span>]
      */
-    permissionType?: pulumi.Input<string>;
+    permissionType?: pulumi.Input<string | undefined>;
     /**
      * Internal Airbyte user ID. Requires replacement if changed.
      */
-    userId?: pulumi.Input<string>;
+    userId?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    workspaceId?: pulumi.Input<string>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -121,11 +117,9 @@ export interface PermissionArgs {
     /**
      * Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Subset of `PermissionType` (removing `instance_admin`), could be used in public-api. must be one of
-     * ["organization_admin", "organization_editor", "organization_runner", "organization_reader", "organization_member",
-     * "workspace_admin", "workspace_editor", "workspace_runner", "workspace_reader"]
+     * Subset of `PermissionType` (removing <span pulumi-lang-nodejs="`instanceAdmin`" pulumi-lang-dotnet="`InstanceAdmin`" pulumi-lang-go="`instanceAdmin`" pulumi-lang-python="`instance_admin`" pulumi-lang-yaml="`instanceAdmin`" pulumi-lang-java="`instanceAdmin`" pulumi-lang-hcl="`instance_admin`">`instanceAdmin`</span>), could be used in public-api. must be one of [<span pulumi-lang-nodejs=""organizationAdmin"" pulumi-lang-dotnet=""OrganizationAdmin"" pulumi-lang-go=""organizationAdmin"" pulumi-lang-python=""organization_admin"" pulumi-lang-yaml=""organizationAdmin"" pulumi-lang-java=""organizationAdmin"" pulumi-lang-hcl=""organization_admin"">"organizationAdmin"</span>, <span pulumi-lang-nodejs=""organizationEditor"" pulumi-lang-dotnet=""OrganizationEditor"" pulumi-lang-go=""organizationEditor"" pulumi-lang-python=""organization_editor"" pulumi-lang-yaml=""organizationEditor"" pulumi-lang-java=""organizationEditor"" pulumi-lang-hcl=""organization_editor"">"organizationEditor"</span>, <span pulumi-lang-nodejs=""organizationRunner"" pulumi-lang-dotnet=""OrganizationRunner"" pulumi-lang-go=""organizationRunner"" pulumi-lang-python=""organization_runner"" pulumi-lang-yaml=""organizationRunner"" pulumi-lang-java=""organizationRunner"" pulumi-lang-hcl=""organization_runner"">"organizationRunner"</span>, <span pulumi-lang-nodejs=""organizationReader"" pulumi-lang-dotnet=""OrganizationReader"" pulumi-lang-go=""organizationReader"" pulumi-lang-python=""organization_reader"" pulumi-lang-yaml=""organizationReader"" pulumi-lang-java=""organizationReader"" pulumi-lang-hcl=""organization_reader"">"organizationReader"</span>, <span pulumi-lang-nodejs=""organizationMember"" pulumi-lang-dotnet=""OrganizationMember"" pulumi-lang-go=""organizationMember"" pulumi-lang-python=""organization_member"" pulumi-lang-yaml=""organizationMember"" pulumi-lang-java=""organizationMember"" pulumi-lang-hcl=""organization_member"">"organizationMember"</span>, <span pulumi-lang-nodejs=""workspaceAdmin"" pulumi-lang-dotnet=""WorkspaceAdmin"" pulumi-lang-go=""workspaceAdmin"" pulumi-lang-python=""workspace_admin"" pulumi-lang-yaml=""workspaceAdmin"" pulumi-lang-java=""workspaceAdmin"" pulumi-lang-hcl=""workspace_admin"">"workspaceAdmin"</span>, <span pulumi-lang-nodejs=""workspaceEditor"" pulumi-lang-dotnet=""WorkspaceEditor"" pulumi-lang-go=""workspaceEditor"" pulumi-lang-python=""workspace_editor"" pulumi-lang-yaml=""workspaceEditor"" pulumi-lang-java=""workspaceEditor"" pulumi-lang-hcl=""workspace_editor"">"workspaceEditor"</span>, <span pulumi-lang-nodejs=""workspaceRunner"" pulumi-lang-dotnet=""WorkspaceRunner"" pulumi-lang-go=""workspaceRunner"" pulumi-lang-python=""workspace_runner"" pulumi-lang-yaml=""workspaceRunner"" pulumi-lang-java=""workspaceRunner"" pulumi-lang-hcl=""workspace_runner"">"workspaceRunner"</span>, <span pulumi-lang-nodejs=""workspaceReader"" pulumi-lang-dotnet=""WorkspaceReader"" pulumi-lang-go=""workspaceReader"" pulumi-lang-python=""workspace_reader"" pulumi-lang-yaml=""workspaceReader"" pulumi-lang-java=""workspaceReader"" pulumi-lang-hcl=""workspace_reader"">"workspaceReader"</span>]
      */
     permissionType: pulumi.Input<string>;
     /**
@@ -135,5 +129,5 @@ export interface PermissionArgs {
     /**
      * Requires replacement if changed.
      */
-    workspaceId?: pulumi.Input<string>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }

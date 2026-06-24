@@ -4,6 +4,7 @@ export declare function getDestinationDefinition(args: GetDestinationDefinitionA
  * A collection of arguments for invoking getDestinationDefinition.
  */
 export interface GetDestinationDefinitionArgs {
+    id: string;
     workspaceId: string;
 }
 /**
@@ -22,5 +23,7 @@ export declare function getDestinationDefinitionOutput(args: GetDestinationDefin
  * A collection of arguments for invoking getDestinationDefinition.
  */
 export interface GetDestinationDefinitionOutputArgs {
+    id: pulumi.Input<string>;
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=getDestinationDefinition.d.ts.map

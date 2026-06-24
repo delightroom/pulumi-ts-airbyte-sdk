@@ -39,17 +39,17 @@ export declare class DestinationDefinition extends pulumi.CustomResource {
  * Input properties used for looking up and filtering DestinationDefinition resources.
  */
 export interface DestinationDefinitionState {
-    dockerImageTag?: pulumi.Input<string>;
+    dockerImageTag?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    dockerRepository?: pulumi.Input<string>;
+    dockerRepository?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
-    workspaceId?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 /**
  * The set of arguments for constructing a DestinationDefinition resource.
@@ -63,7 +63,8 @@ export interface DestinationDefinitionArgs {
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=destinationDefinition.d.ts.map

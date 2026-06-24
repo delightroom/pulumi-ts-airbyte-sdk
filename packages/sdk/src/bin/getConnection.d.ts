@@ -27,6 +27,7 @@ export interface GetConnectionResult {
     readonly schedule: outputs.GetConnectionSchedule;
     readonly sourceId: string;
     readonly status: string;
+    readonly statusReason: string;
     readonly tags: outputs.GetConnectionTag[];
     readonly workspaceId: string;
 }
@@ -37,3 +38,4 @@ export declare function getConnectionOutput(args: GetConnectionOutputArgs, opts?
 export interface GetConnectionOutputArgs {
     connectionId: pulumi.Input<string>;
 }
+//# sourceMappingURL=getConnection.d.ts.map

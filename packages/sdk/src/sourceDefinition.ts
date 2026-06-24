@@ -32,17 +32,17 @@ export class SourceDefinition extends pulumi.CustomResource {
         return obj['__pulumiType'] === SourceDefinition.__pulumiType;
     }
 
-    public readonly dockerImageTag!: pulumi.Output<string>;
+    declare public readonly dockerImageTag: pulumi.Output<string>;
     /**
      * Requires replacement if changed.
      */
-    public readonly dockerRepository!: pulumi.Output<string>;
+    declare public readonly dockerRepository: pulumi.Output<string>;
     /**
      * Requires replacement if changed.
      */
-    public readonly documentationUrl!: pulumi.Output<string>;
-    public readonly name!: pulumi.Output<string>;
-    public readonly workspaceId!: pulumi.Output<string>;
+    declare public readonly documentationUrl: pulumi.Output<string>;
+    declare public readonly name: pulumi.Output<string>;
+    declare public readonly workspaceId: pulumi.Output<string>;
 
     /**
      * Create a SourceDefinition resource with the given unique name, arguments, and options.
@@ -57,27 +57,27 @@ export class SourceDefinition extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SourceDefinitionState | undefined;
-            resourceInputs["dockerImageTag"] = state ? state.dockerImageTag : undefined;
-            resourceInputs["dockerRepository"] = state ? state.dockerRepository : undefined;
-            resourceInputs["documentationUrl"] = state ? state.documentationUrl : undefined;
-            resourceInputs["name"] = state ? state.name : undefined;
-            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["dockerImageTag"] = state?.dockerImageTag;
+            resourceInputs["dockerRepository"] = state?.dockerRepository;
+            resourceInputs["documentationUrl"] = state?.documentationUrl;
+            resourceInputs["name"] = state?.name;
+            resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
             const args = argsOrState as SourceDefinitionArgs | undefined;
-            if ((!args || args.dockerImageTag === undefined) && !opts.urn) {
+            if (args?.dockerImageTag === undefined && !opts.urn) {
                 throw new Error("Missing required property 'dockerImageTag'");
             }
-            if ((!args || args.dockerRepository === undefined) && !opts.urn) {
+            if (args?.dockerRepository === undefined && !opts.urn) {
                 throw new Error("Missing required property 'dockerRepository'");
             }
-            if ((!args || args.workspaceId === undefined) && !opts.urn) {
+            if (args?.workspaceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'workspaceId'");
             }
-            resourceInputs["dockerImageTag"] = args ? args.dockerImageTag : undefined;
-            resourceInputs["dockerRepository"] = args ? args.dockerRepository : undefined;
-            resourceInputs["documentationUrl"] = args ? args.documentationUrl : undefined;
-            resourceInputs["name"] = args ? args.name : undefined;
-            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
+            resourceInputs["dockerImageTag"] = args?.dockerImageTag;
+            resourceInputs["dockerRepository"] = args?.dockerRepository;
+            resourceInputs["documentationUrl"] = args?.documentationUrl;
+            resourceInputs["name"] = args?.name;
+            resourceInputs["workspaceId"] = args?.workspaceId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SourceDefinition.__pulumiType, name, resourceInputs, opts, false /*dependency*/, utilities.getPackage());
@@ -88,17 +88,17 @@ export class SourceDefinition extends pulumi.CustomResource {
  * Input properties used for looking up and filtering SourceDefinition resources.
  */
 export interface SourceDefinitionState {
-    dockerImageTag?: pulumi.Input<string>;
+    dockerImageTag?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    dockerRepository?: pulumi.Input<string>;
+    dockerRepository?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
-    workspaceId?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -113,7 +113,7 @@ export interface SourceDefinitionArgs {
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     workspaceId: pulumi.Input<string>;
 }

@@ -37,55 +37,52 @@ export class Connection extends pulumi.CustomResource {
     /**
      * A list of configured stream options for a connection.
      */
-    public readonly configurations!: pulumi.Output<outputs.ConnectionConfigurations>;
-    public /*out*/ readonly connectionId!: pulumi.Output<string>;
-    public /*out*/ readonly createdAt!: pulumi.Output<number>;
+    declare public readonly configurations: pulumi.Output<outputs.ConnectionConfigurations>;
+    declare public /*out*/ readonly connectionId: pulumi.Output<string>;
+    declare public /*out*/ readonly createdAt: pulumi.Output<number>;
     /**
      * @deprecated Deprecated
      */
-    public readonly dataResidency!: pulumi.Output<string | undefined>;
+    declare public readonly dataResidency: pulumi.Output<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    public readonly destinationId!: pulumi.Output<string>;
+    declare public readonly destinationId: pulumi.Output<string>;
     /**
      * Optional name of the connection
      */
-    public readonly name!: pulumi.Output<string>;
+    declare public readonly name: pulumi.Output<string>;
     /**
-     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source",
-     * "destination", "custom_format"]
+     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source", "destination", <span pulumi-lang-nodejs=""customFormat"" pulumi-lang-dotnet=""CustomFormat"" pulumi-lang-go=""customFormat"" pulumi-lang-python=""custom_format"" pulumi-lang-yaml=""customFormat"" pulumi-lang-java=""customFormat"" pulumi-lang-hcl=""custom_format"">"customFormat"</span>]
      */
-    public readonly namespaceDefinition!: pulumi.Output<string>;
+    declare public readonly namespaceDefinition: pulumi.Output<string>;
     /**
-     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If
-     * "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
+     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
      */
-    public readonly namespaceFormat!: pulumi.Output<string>;
+    declare public readonly namespaceFormat: pulumi.Output<string>;
     /**
-     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one
-     * of ["ignore", "disable_connection", "propagate_columns", "propagate_fully"]
+     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one of ["ignore", <span pulumi-lang-nodejs=""disableConnection"" pulumi-lang-dotnet=""DisableConnection"" pulumi-lang-go=""disableConnection"" pulumi-lang-python=""disable_connection"" pulumi-lang-yaml=""disableConnection"" pulumi-lang-java=""disableConnection"" pulumi-lang-hcl=""disable_connection"">"disableConnection"</span>, <span pulumi-lang-nodejs=""propagateColumns"" pulumi-lang-dotnet=""PropagateColumns"" pulumi-lang-go=""propagateColumns"" pulumi-lang-python=""propagate_columns"" pulumi-lang-yaml=""propagateColumns"" pulumi-lang-java=""propagateColumns"" pulumi-lang-hcl=""propagate_columns"">"propagateColumns"</span>, <span pulumi-lang-nodejs=""propagateFully"" pulumi-lang-dotnet=""PropagateFully"" pulumi-lang-go=""propagateFully"" pulumi-lang-python=""propagate_fully"" pulumi-lang-yaml=""propagateFully"" pulumi-lang-java=""propagateFully"" pulumi-lang-hcl=""propagate_fully"">"propagateFully"</span>]
      */
-    public readonly nonBreakingSchemaUpdatesBehavior!: pulumi.Output<string>;
+    declare public readonly nonBreakingSchemaUpdatesBehavior: pulumi.Output<string>;
     /**
-     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_”
-     * causes “projects” => “airbyte_projects”). Default: ""
+     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_” causes “projects” => “airbyte_projects”). Default: ""
      */
-    public readonly prefix!: pulumi.Output<string>;
+    declare public readonly prefix: pulumi.Output<string>;
     /**
      * schedule for when the the connection should run, per the schedule type
      */
-    public readonly schedule!: pulumi.Output<outputs.ConnectionSchedule>;
+    declare public readonly schedule: pulumi.Output<outputs.ConnectionSchedule>;
     /**
      * Requires replacement if changed.
      */
-    public readonly sourceId!: pulumi.Output<string>;
+    declare public readonly sourceId: pulumi.Output<string>;
     /**
-     * must be one of ["active", "inactive", "deprecated"]
+     * must be one of ["active", "inactive", "deprecated", "locked"]
      */
-    public readonly status!: pulumi.Output<string>;
-    public readonly tags!: pulumi.Output<outputs.ConnectionTag[]>;
-    public /*out*/ readonly workspaceId!: pulumi.Output<string>;
+    declare public readonly status: pulumi.Output<string>;
+    declare public /*out*/ readonly statusReason: pulumi.Output<string>;
+    declare public readonly tags: pulumi.Output<outputs.ConnectionTag[]>;
+    declare public /*out*/ readonly workspaceId: pulumi.Output<string>;
 
     /**
      * Create a Connection resource with the given unique name, arguments, and options.
@@ -100,43 +97,45 @@ export class Connection extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ConnectionState | undefined;
-            resourceInputs["configurations"] = state ? state.configurations : undefined;
-            resourceInputs["connectionId"] = state ? state.connectionId : undefined;
-            resourceInputs["createdAt"] = state ? state.createdAt : undefined;
-            resourceInputs["dataResidency"] = state ? state.dataResidency : undefined;
-            resourceInputs["destinationId"] = state ? state.destinationId : undefined;
-            resourceInputs["name"] = state ? state.name : undefined;
-            resourceInputs["namespaceDefinition"] = state ? state.namespaceDefinition : undefined;
-            resourceInputs["namespaceFormat"] = state ? state.namespaceFormat : undefined;
-            resourceInputs["nonBreakingSchemaUpdatesBehavior"] = state ? state.nonBreakingSchemaUpdatesBehavior : undefined;
-            resourceInputs["prefix"] = state ? state.prefix : undefined;
-            resourceInputs["schedule"] = state ? state.schedule : undefined;
-            resourceInputs["sourceId"] = state ? state.sourceId : undefined;
-            resourceInputs["status"] = state ? state.status : undefined;
-            resourceInputs["tags"] = state ? state.tags : undefined;
-            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["configurations"] = state?.configurations;
+            resourceInputs["connectionId"] = state?.connectionId;
+            resourceInputs["createdAt"] = state?.createdAt;
+            resourceInputs["dataResidency"] = state?.dataResidency;
+            resourceInputs["destinationId"] = state?.destinationId;
+            resourceInputs["name"] = state?.name;
+            resourceInputs["namespaceDefinition"] = state?.namespaceDefinition;
+            resourceInputs["namespaceFormat"] = state?.namespaceFormat;
+            resourceInputs["nonBreakingSchemaUpdatesBehavior"] = state?.nonBreakingSchemaUpdatesBehavior;
+            resourceInputs["prefix"] = state?.prefix;
+            resourceInputs["schedule"] = state?.schedule;
+            resourceInputs["sourceId"] = state?.sourceId;
+            resourceInputs["status"] = state?.status;
+            resourceInputs["statusReason"] = state?.statusReason;
+            resourceInputs["tags"] = state?.tags;
+            resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
             const args = argsOrState as ConnectionArgs | undefined;
-            if ((!args || args.destinationId === undefined) && !opts.urn) {
+            if (args?.destinationId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'destinationId'");
             }
-            if ((!args || args.sourceId === undefined) && !opts.urn) {
+            if (args?.sourceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'sourceId'");
             }
-            resourceInputs["configurations"] = args ? args.configurations : undefined;
-            resourceInputs["dataResidency"] = args ? args.dataResidency : undefined;
-            resourceInputs["destinationId"] = args ? args.destinationId : undefined;
-            resourceInputs["name"] = args ? args.name : undefined;
-            resourceInputs["namespaceDefinition"] = args ? args.namespaceDefinition : undefined;
-            resourceInputs["namespaceFormat"] = args ? args.namespaceFormat : undefined;
-            resourceInputs["nonBreakingSchemaUpdatesBehavior"] = args ? args.nonBreakingSchemaUpdatesBehavior : undefined;
-            resourceInputs["prefix"] = args ? args.prefix : undefined;
-            resourceInputs["schedule"] = args ? args.schedule : undefined;
-            resourceInputs["sourceId"] = args ? args.sourceId : undefined;
-            resourceInputs["status"] = args ? args.status : undefined;
-            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["configurations"] = args?.configurations;
+            resourceInputs["dataResidency"] = args?.dataResidency;
+            resourceInputs["destinationId"] = args?.destinationId;
+            resourceInputs["name"] = args?.name;
+            resourceInputs["namespaceDefinition"] = args?.namespaceDefinition;
+            resourceInputs["namespaceFormat"] = args?.namespaceFormat;
+            resourceInputs["nonBreakingSchemaUpdatesBehavior"] = args?.nonBreakingSchemaUpdatesBehavior;
+            resourceInputs["prefix"] = args?.prefix;
+            resourceInputs["schedule"] = args?.schedule;
+            resourceInputs["sourceId"] = args?.sourceId;
+            resourceInputs["status"] = args?.status;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["connectionId"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["statusReason"] = undefined /*out*/;
             resourceInputs["workspaceId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -151,55 +150,52 @@ export interface ConnectionState {
     /**
      * A list of configured stream options for a connection.
      */
-    configurations?: pulumi.Input<inputs.ConnectionConfigurations>;
-    connectionId?: pulumi.Input<string>;
-    createdAt?: pulumi.Input<number>;
+    configurations?: pulumi.Input<inputs.ConnectionConfigurations | undefined>;
+    connectionId?: pulumi.Input<string | undefined>;
+    createdAt?: pulumi.Input<number | undefined>;
     /**
      * @deprecated Deprecated
      */
-    dataResidency?: pulumi.Input<string>;
+    dataResidency?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    destinationId?: pulumi.Input<string>;
+    destinationId?: pulumi.Input<string | undefined>;
     /**
      * Optional name of the connection
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
-     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source",
-     * "destination", "custom_format"]
+     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source", "destination", <span pulumi-lang-nodejs=""customFormat"" pulumi-lang-dotnet=""CustomFormat"" pulumi-lang-go=""customFormat"" pulumi-lang-python=""custom_format"" pulumi-lang-yaml=""customFormat"" pulumi-lang-java=""customFormat"" pulumi-lang-hcl=""custom_format"">"customFormat"</span>]
      */
-    namespaceDefinition?: pulumi.Input<string>;
+    namespaceDefinition?: pulumi.Input<string | undefined>;
     /**
-     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If
-     * "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
+     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
      */
-    namespaceFormat?: pulumi.Input<string>;
+    namespaceFormat?: pulumi.Input<string | undefined>;
     /**
-     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one
-     * of ["ignore", "disable_connection", "propagate_columns", "propagate_fully"]
+     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one of ["ignore", <span pulumi-lang-nodejs=""disableConnection"" pulumi-lang-dotnet=""DisableConnection"" pulumi-lang-go=""disableConnection"" pulumi-lang-python=""disable_connection"" pulumi-lang-yaml=""disableConnection"" pulumi-lang-java=""disableConnection"" pulumi-lang-hcl=""disable_connection"">"disableConnection"</span>, <span pulumi-lang-nodejs=""propagateColumns"" pulumi-lang-dotnet=""PropagateColumns"" pulumi-lang-go=""propagateColumns"" pulumi-lang-python=""propagate_columns"" pulumi-lang-yaml=""propagateColumns"" pulumi-lang-java=""propagateColumns"" pulumi-lang-hcl=""propagate_columns"">"propagateColumns"</span>, <span pulumi-lang-nodejs=""propagateFully"" pulumi-lang-dotnet=""PropagateFully"" pulumi-lang-go=""propagateFully"" pulumi-lang-python=""propagate_fully"" pulumi-lang-yaml=""propagateFully"" pulumi-lang-java=""propagateFully"" pulumi-lang-hcl=""propagate_fully"">"propagateFully"</span>]
      */
-    nonBreakingSchemaUpdatesBehavior?: pulumi.Input<string>;
+    nonBreakingSchemaUpdatesBehavior?: pulumi.Input<string | undefined>;
     /**
-     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_”
-     * causes “projects” => “airbyte_projects”). Default: ""
+     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_” causes “projects” => “airbyte_projects”). Default: ""
      */
-    prefix?: pulumi.Input<string>;
+    prefix?: pulumi.Input<string | undefined>;
     /**
      * schedule for when the the connection should run, per the schedule type
      */
-    schedule?: pulumi.Input<inputs.ConnectionSchedule>;
+    schedule?: pulumi.Input<inputs.ConnectionSchedule | undefined>;
     /**
      * Requires replacement if changed.
      */
-    sourceId?: pulumi.Input<string>;
+    sourceId?: pulumi.Input<string | undefined>;
     /**
-     * must be one of ["active", "inactive", "deprecated"]
+     * must be one of ["active", "inactive", "deprecated", "locked"]
      */
-    status?: pulumi.Input<string>;
-    tags?: pulumi.Input<pulumi.Input<inputs.ConnectionTag>[]>;
-    workspaceId?: pulumi.Input<string>;
+    status?: pulumi.Input<string | undefined>;
+    statusReason?: pulumi.Input<string | undefined>;
+    tags?: pulumi.Input<pulumi.Input<inputs.ConnectionTag>[] | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -209,11 +205,11 @@ export interface ConnectionArgs {
     /**
      * A list of configured stream options for a connection.
      */
-    configurations?: pulumi.Input<inputs.ConnectionConfigurations>;
+    configurations?: pulumi.Input<inputs.ConnectionConfigurations | undefined>;
     /**
      * @deprecated Deprecated
      */
-    dataResidency?: pulumi.Input<string>;
+    dataResidency?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
@@ -221,38 +217,34 @@ export interface ConnectionArgs {
     /**
      * Optional name of the connection
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
-     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source",
-     * "destination", "custom_format"]
+     * Define the location where the data will be stored in the destination. Default: "destination"; must be one of ["source", "destination", <span pulumi-lang-nodejs=""customFormat"" pulumi-lang-dotnet=""CustomFormat"" pulumi-lang-go=""customFormat"" pulumi-lang-python=""custom_format"" pulumi-lang-yaml=""customFormat"" pulumi-lang-java=""customFormat"" pulumi-lang-hcl=""custom_format"">"customFormat"</span>]
      */
-    namespaceDefinition?: pulumi.Input<string>;
+    namespaceDefinition?: pulumi.Input<string | undefined>;
     /**
-     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If
-     * "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
+     * Used when namespaceDefinition is 'custom_format'. If blank then behaves like namespaceDefinition = 'destination'. If "${SOURCE_NAMESPACE}" then behaves like namespaceDefinition = 'source'.
      */
-    namespaceFormat?: pulumi.Input<string>;
+    namespaceFormat?: pulumi.Input<string | undefined>;
     /**
-     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one
-     * of ["ignore", "disable_connection", "propagate_columns", "propagate_fully"]
+     * Set how Airbyte handles syncs when it detects a non-breaking schema change in the source. Default: "ignore"; must be one of ["ignore", <span pulumi-lang-nodejs=""disableConnection"" pulumi-lang-dotnet=""DisableConnection"" pulumi-lang-go=""disableConnection"" pulumi-lang-python=""disable_connection"" pulumi-lang-yaml=""disableConnection"" pulumi-lang-java=""disableConnection"" pulumi-lang-hcl=""disable_connection"">"disableConnection"</span>, <span pulumi-lang-nodejs=""propagateColumns"" pulumi-lang-dotnet=""PropagateColumns"" pulumi-lang-go=""propagateColumns"" pulumi-lang-python=""propagate_columns"" pulumi-lang-yaml=""propagateColumns"" pulumi-lang-java=""propagateColumns"" pulumi-lang-hcl=""propagate_columns"">"propagateColumns"</span>, <span pulumi-lang-nodejs=""propagateFully"" pulumi-lang-dotnet=""PropagateFully"" pulumi-lang-go=""propagateFully"" pulumi-lang-python=""propagate_fully"" pulumi-lang-yaml=""propagateFully"" pulumi-lang-java=""propagateFully"" pulumi-lang-hcl=""propagate_fully"">"propagateFully"</span>]
      */
-    nonBreakingSchemaUpdatesBehavior?: pulumi.Input<string>;
+    nonBreakingSchemaUpdatesBehavior?: pulumi.Input<string | undefined>;
     /**
-     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_”
-     * causes “projects” => “airbyte_projects”). Default: ""
+     * Prefix that will be prepended to the name of each stream when it is written to the destination (ex. “airbyte_” causes “projects” => “airbyte_projects”). Default: ""
      */
-    prefix?: pulumi.Input<string>;
+    prefix?: pulumi.Input<string | undefined>;
     /**
      * schedule for when the the connection should run, per the schedule type
      */
-    schedule?: pulumi.Input<inputs.ConnectionSchedule>;
+    schedule?: pulumi.Input<inputs.ConnectionSchedule | undefined>;
     /**
      * Requires replacement if changed.
      */
     sourceId: pulumi.Input<string>;
     /**
-     * must be one of ["active", "inactive", "deprecated"]
+     * must be one of ["active", "inactive", "deprecated", "locked"]
      */
-    status?: pulumi.Input<string>;
-    tags?: pulumi.Input<pulumi.Input<inputs.ConnectionTag>[]>;
+    status?: pulumi.Input<string | undefined>;
+    tags?: pulumi.Input<pulumi.Input<inputs.ConnectionTag>[] | undefined>;
 }

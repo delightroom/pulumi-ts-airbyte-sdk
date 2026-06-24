@@ -25,16 +25,34 @@ export class Provider extends pulumi.ProviderResource {
         return obj['__pulumiType'] === "pulumi:providers:" + Provider.__pulumiType;
     }
 
-    public readonly bearerAuth!: pulumi.Output<string | undefined>;
-    public readonly clientId!: pulumi.Output<string | undefined>;
-    public readonly clientSecret!: pulumi.Output<string | undefined>;
-    public readonly password!: pulumi.Output<string | undefined>;
+    /**
+     * HTTP Bearer.
+     */
+    declare public readonly bearerAuth: pulumi.Output<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow client identifier.
+     */
+    declare public readonly clientId: pulumi.Output<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow client secret.
+     */
+    declare public readonly clientSecret: pulumi.Output<string | undefined>;
+    /**
+     * HTTP Basic password.
+     */
+    declare public readonly password: pulumi.Output<string | undefined>;
     /**
      * Server URL (defaults to https://api.airbyte.com/v1)
      */
-    public readonly serverUrl!: pulumi.Output<string | undefined>;
-    public readonly tokenUrl!: pulumi.Output<string | undefined>;
-    public readonly username!: pulumi.Output<string | undefined>;
+    declare public readonly serverUrl: pulumi.Output<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow token URL.
+     */
+    declare public readonly tokenUrl: pulumi.Output<string | undefined>;
+    /**
+     * HTTP Basic username.
+     */
+    declare public readonly username: pulumi.Output<string | undefined>;
 
     /**
      * Create a Provider resource with the given unique name, arguments, and options.
@@ -51,7 +69,7 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["clientId"] = args?.clientId ? pulumi.secret(args.clientId) : undefined;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
-            resourceInputs["serverUrl"] = args ? args.serverUrl : undefined;
+            resourceInputs["serverUrl"] = args?.serverUrl;
             resourceInputs["tokenUrl"] = args?.tokenUrl ? pulumi.secret(args.tokenUrl) : undefined;
             resourceInputs["username"] = args?.username ? pulumi.secret(args.username) : undefined;
         }
@@ -60,20 +78,58 @@ export class Provider extends pulumi.ProviderResource {
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Provider.__pulumiType, name, resourceInputs, opts, false /*dependency*/, utilities.getPackage());
     }
+
+    /**
+     * This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.
+     */
+    terraformConfig(): pulumi.Output<{[key: string]: any}> {
+        const result: pulumi.Output<Provider.TerraformConfigResult> = pulumi.runtime.call("pulumi:providers:airbyte/terraformConfig", {
+            "__self__": this,
+        }, this, utilities.getPackage());
+        return result.result;
+    }
 }
 
 /**
  * The set of arguments for constructing a Provider resource.
  */
 export interface ProviderArgs {
-    bearerAuth?: pulumi.Input<string>;
-    clientId?: pulumi.Input<string>;
-    clientSecret?: pulumi.Input<string>;
-    password?: pulumi.Input<string>;
+    /**
+     * HTTP Bearer.
+     */
+    bearerAuth?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow client identifier.
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow client secret.
+     */
+    clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * HTTP Basic password.
+     */
+    password?: pulumi.Input<string | undefined>;
     /**
      * Server URL (defaults to https://api.airbyte.com/v1)
      */
-    serverUrl?: pulumi.Input<string>;
-    tokenUrl?: pulumi.Input<string>;
-    username?: pulumi.Input<string>;
+    serverUrl?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth2 Client Credentials Flow token URL.
+     */
+    tokenUrl?: pulumi.Input<string | undefined>;
+    /**
+     * HTTP Basic username.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export namespace Provider {
+    /**
+     * The results of the Provider.terraformConfig method.
+     */
+    export interface TerraformConfigResult {
+        readonly result: {[key: string]: any};
+    }
+
 }

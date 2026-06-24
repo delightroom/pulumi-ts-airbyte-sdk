@@ -1,6 +1,6 @@
 {
     "name": "@delightroom/pulumi-airbyte-sdk",
-    "version": "0.13.0",
+    "version": "1.2.0",
     "type": "commonjs",
     "main": "bin/index.js",
     "module": "bin/index.mjs",

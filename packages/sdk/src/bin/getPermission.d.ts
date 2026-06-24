@@ -27,3 +27,4 @@ export declare function getPermissionOutput(args: GetPermissionOutputArgs, opts?
 export interface GetPermissionOutputArgs {
     permissionId: pulumi.Input<string>;
 }
+//# sourceMappingURL=getPermission.d.ts.map

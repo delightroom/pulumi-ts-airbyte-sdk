@@ -39,17 +39,17 @@ export declare class SourceDefinition extends pulumi.CustomResource {
  * Input properties used for looking up and filtering SourceDefinition resources.
  */
 export interface SourceDefinitionState {
-    dockerImageTag?: pulumi.Input<string>;
+    dockerImageTag?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    dockerRepository?: pulumi.Input<string>;
+    dockerRepository?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
-    workspaceId?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 /**
  * The set of arguments for constructing a SourceDefinition resource.
@@ -63,7 +63,8 @@ export interface SourceDefinitionArgs {
     /**
      * Requires replacement if changed.
      */
-    documentationUrl?: pulumi.Input<string>;
-    name?: pulumi.Input<string>;
+    documentationUrl?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=sourceDefinition.d.ts.map

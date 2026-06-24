@@ -33,9 +33,10 @@ export declare function getConnectionsOutput(args?: GetConnectionsOutputArgs, op
  * A collection of arguments for invoking getConnections.
  */
 export interface GetConnectionsOutputArgs {
-    includeDeleted?: pulumi.Input<boolean>;
-    limit?: pulumi.Input<number>;
-    offset?: pulumi.Input<number>;
-    tagIds?: pulumi.Input<pulumi.Input<string>[]>;
-    workspaceIds?: pulumi.Input<pulumi.Input<string>[]>;
+    includeDeleted?: pulumi.Input<boolean | undefined>;
+    limit?: pulumi.Input<number | undefined>;
+    offset?: pulumi.Input<number | undefined>;
+    tagIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    workspaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
+//# sourceMappingURL=getConnections.d.ts.map

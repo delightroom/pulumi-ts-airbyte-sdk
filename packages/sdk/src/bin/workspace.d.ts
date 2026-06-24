@@ -45,21 +45,21 @@ export declare class Workspace extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Workspace resources.
  */
 export interface WorkspaceState {
-    dataResidency?: pulumi.Input<string>;
+    dataResidency?: pulumi.Input<string | undefined>;
     /**
      * Name of the workspace
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Configures workspace notifications.
      */
-    notifications?: pulumi.Input<inputs.WorkspaceNotifications>;
+    notifications?: pulumi.Input<inputs.WorkspaceNotifications | undefined>;
     /**
      * ID of organization to add workspace to. Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
-    regionId?: pulumi.Input<string>;
-    workspaceId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
+    regionId?: pulumi.Input<string | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 /**
  * The set of arguments for constructing a Workspace resource.
@@ -68,14 +68,15 @@ export interface WorkspaceArgs {
     /**
      * Name of the workspace
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Configures workspace notifications.
      */
-    notifications?: pulumi.Input<inputs.WorkspaceNotifications>;
+    notifications?: pulumi.Input<inputs.WorkspaceNotifications | undefined>;
     /**
      * ID of organization to add workspace to. Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
-    regionId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
+    regionId?: pulumi.Input<string | undefined>;
 }
+//# sourceMappingURL=workspace.d.ts.map

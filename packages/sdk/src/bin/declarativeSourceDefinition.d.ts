@@ -41,13 +41,13 @@ export interface DeclarativeSourceDefinitionState {
     /**
      * Low code CDK manifest JSON object. Parsed as JSON.
      */
-    manifest?: pulumi.Input<string>;
+    manifest?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    name?: pulumi.Input<string>;
-    version?: pulumi.Input<number>;
-    workspaceId?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
+    version?: pulumi.Input<number | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 /**
  * The set of arguments for constructing a DeclarativeSourceDefinition resource.
@@ -60,6 +60,7 @@ export interface DeclarativeSourceDefinitionArgs {
     /**
      * Requires replacement if changed.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=declarativeSourceDefinition.d.ts.map

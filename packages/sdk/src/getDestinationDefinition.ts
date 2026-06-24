@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 export function getDestinationDefinition(args: GetDestinationDefinitionArgs, opts?: pulumi.InvokeOptions): Promise<GetDestinationDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("airbyte:index/getDestinationDefinition:getDestinationDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -15,6 +16,7 @@ export function getDestinationDefinition(args: GetDestinationDefinitionArgs, opt
  * A collection of arguments for invoking getDestinationDefinition.
  */
 export interface GetDestinationDefinitionArgs {
+    id: string;
     workspaceId: string;
 }
 
@@ -32,6 +34,7 @@ export interface GetDestinationDefinitionResult {
 export function getDestinationDefinitionOutput(args: GetDestinationDefinitionOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDestinationDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("airbyte:index/getDestinationDefinition:getDestinationDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -40,5 +43,6 @@ export function getDestinationDefinitionOutput(args: GetDestinationDefinitionOut
  * A collection of arguments for invoking getDestinationDefinition.
  */
 export interface GetDestinationDefinitionOutputArgs {
+    id: pulumi.Input<string>;
     workspaceId: pulumi.Input<string>;
 }

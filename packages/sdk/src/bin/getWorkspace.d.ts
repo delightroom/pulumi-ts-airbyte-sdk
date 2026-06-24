@@ -27,3 +27,4 @@ export declare function getWorkspaceOutput(args: GetWorkspaceOutputArgs, opts?: 
 export interface GetWorkspaceOutputArgs {
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=getWorkspace.d.ts.map

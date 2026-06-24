@@ -35,13 +35,13 @@ export class DeclarativeSourceDefinition extends pulumi.CustomResource {
     /**
      * Low code CDK manifest JSON object. Parsed as JSON.
      */
-    public readonly manifest!: pulumi.Output<string>;
+    declare public readonly manifest: pulumi.Output<string>;
     /**
      * Requires replacement if changed.
      */
-    public readonly name!: pulumi.Output<string>;
-    public /*out*/ readonly version!: pulumi.Output<number>;
-    public readonly workspaceId!: pulumi.Output<string>;
+    declare public readonly name: pulumi.Output<string>;
+    declare public /*out*/ readonly version: pulumi.Output<number>;
+    declare public readonly workspaceId: pulumi.Output<string>;
 
     /**
      * Create a DeclarativeSourceDefinition resource with the given unique name, arguments, and options.
@@ -56,21 +56,21 @@ export class DeclarativeSourceDefinition extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeclarativeSourceDefinitionState | undefined;
-            resourceInputs["manifest"] = state ? state.manifest : undefined;
-            resourceInputs["name"] = state ? state.name : undefined;
-            resourceInputs["version"] = state ? state.version : undefined;
-            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["manifest"] = state?.manifest;
+            resourceInputs["name"] = state?.name;
+            resourceInputs["version"] = state?.version;
+            resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
             const args = argsOrState as DeclarativeSourceDefinitionArgs | undefined;
-            if ((!args || args.manifest === undefined) && !opts.urn) {
+            if (args?.manifest === undefined && !opts.urn) {
                 throw new Error("Missing required property 'manifest'");
             }
-            if ((!args || args.workspaceId === undefined) && !opts.urn) {
+            if (args?.workspaceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'workspaceId'");
             }
-            resourceInputs["manifest"] = args ? args.manifest : undefined;
-            resourceInputs["name"] = args ? args.name : undefined;
-            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
+            resourceInputs["manifest"] = args?.manifest;
+            resourceInputs["name"] = args?.name;
+            resourceInputs["workspaceId"] = args?.workspaceId;
             resourceInputs["version"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -85,13 +85,13 @@ export interface DeclarativeSourceDefinitionState {
     /**
      * Low code CDK manifest JSON object. Parsed as JSON.
      */
-    manifest?: pulumi.Input<string>;
+    manifest?: pulumi.Input<string | undefined>;
     /**
      * Requires replacement if changed.
      */
-    name?: pulumi.Input<string>;
-    version?: pulumi.Input<number>;
-    workspaceId?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
+    version?: pulumi.Input<number | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -105,6 +105,6 @@ export interface DeclarativeSourceDefinitionArgs {
     /**
      * Requires replacement if changed.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     workspaceId: pulumi.Input<string>;
 }

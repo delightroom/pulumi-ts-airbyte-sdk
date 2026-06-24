@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 export function getSourceDefinition(args: GetSourceDefinitionArgs, opts?: pulumi.InvokeOptions): Promise<GetSourceDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("airbyte:index/getSourceDefinition:getSourceDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -15,6 +16,7 @@ export function getSourceDefinition(args: GetSourceDefinitionArgs, opts?: pulumi
  * A collection of arguments for invoking getSourceDefinition.
  */
 export interface GetSourceDefinitionArgs {
+    id: string;
     workspaceId: string;
 }
 
@@ -32,6 +34,7 @@ export interface GetSourceDefinitionResult {
 export function getSourceDefinitionOutput(args: GetSourceDefinitionOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSourceDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("airbyte:index/getSourceDefinition:getSourceDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -40,5 +43,6 @@ export function getSourceDefinitionOutput(args: GetSourceDefinitionOutputArgs, o
  * A collection of arguments for invoking getSourceDefinition.
  */
 export interface GetSourceDefinitionOutputArgs {
+    id: pulumi.Input<string>;
     workspaceId: pulumi.Input<string>;
 }

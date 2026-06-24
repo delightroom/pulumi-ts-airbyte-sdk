@@ -7,6 +7,9 @@ import * as utilities from "../utilities";
 declare var exports: any;
 const __config = new pulumi.Config("airbyte");
 
+/**
+ * HTTP Bearer.
+ */
 export declare const bearerAuth: string | undefined;
 Object.defineProperty(exports, "bearerAuth", {
     get() {
@@ -15,6 +18,9 @@ Object.defineProperty(exports, "bearerAuth", {
     enumerable: true,
 });
 
+/**
+ * OAuth2 Client Credentials Flow client identifier.
+ */
 export declare const clientId: string | undefined;
 Object.defineProperty(exports, "clientId", {
     get() {
@@ -23,6 +29,9 @@ Object.defineProperty(exports, "clientId", {
     enumerable: true,
 });
 
+/**
+ * OAuth2 Client Credentials Flow client secret.
+ */
 export declare const clientSecret: string | undefined;
 Object.defineProperty(exports, "clientSecret", {
     get() {
@@ -31,6 +40,9 @@ Object.defineProperty(exports, "clientSecret", {
     enumerable: true,
 });
 
+/**
+ * HTTP Basic password.
+ */
 export declare const password: string | undefined;
 Object.defineProperty(exports, "password", {
     get() {
@@ -50,6 +62,9 @@ Object.defineProperty(exports, "serverUrl", {
     enumerable: true,
 });
 
+/**
+ * OAuth2 Client Credentials Flow token URL.
+ */
 export declare const tokenUrl: string | undefined;
 Object.defineProperty(exports, "tokenUrl", {
     get() {
@@ -58,6 +73,9 @@ Object.defineProperty(exports, "tokenUrl", {
     enumerable: true,
 });
 
+/**
+ * HTTP Basic username.
+ */
 export declare const username: string | undefined;
 Object.defineProperty(exports, "username", {
     get() {

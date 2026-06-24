@@ -34,21 +34,21 @@ export class Workspace extends pulumi.CustomResource {
         return obj['__pulumiType'] === Workspace.__pulumiType;
     }
 
-    public /*out*/ readonly dataResidency!: pulumi.Output<string>;
+    declare public /*out*/ readonly dataResidency: pulumi.Output<string>;
     /**
      * Name of the workspace
      */
-    public readonly name!: pulumi.Output<string>;
+    declare public readonly name: pulumi.Output<string>;
     /**
      * Configures workspace notifications.
      */
-    public readonly notifications!: pulumi.Output<outputs.WorkspaceNotifications>;
+    declare public readonly notifications: pulumi.Output<outputs.WorkspaceNotifications>;
     /**
      * ID of organization to add workspace to. Requires replacement if changed.
      */
-    public readonly organizationId!: pulumi.Output<string | undefined>;
-    public readonly regionId!: pulumi.Output<string | undefined>;
-    public /*out*/ readonly workspaceId!: pulumi.Output<string>;
+    declare public readonly organizationId: pulumi.Output<string | undefined>;
+    declare public readonly regionId: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly workspaceId: pulumi.Output<string>;
 
     /**
      * Create a Workspace resource with the given unique name, arguments, and options.
@@ -63,18 +63,18 @@ export class Workspace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WorkspaceState | undefined;
-            resourceInputs["dataResidency"] = state ? state.dataResidency : undefined;
-            resourceInputs["name"] = state ? state.name : undefined;
-            resourceInputs["notifications"] = state ? state.notifications : undefined;
-            resourceInputs["organizationId"] = state ? state.organizationId : undefined;
-            resourceInputs["regionId"] = state ? state.regionId : undefined;
-            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["dataResidency"] = state?.dataResidency;
+            resourceInputs["name"] = state?.name;
+            resourceInputs["notifications"] = state?.notifications;
+            resourceInputs["organizationId"] = state?.organizationId;
+            resourceInputs["regionId"] = state?.regionId;
+            resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
             const args = argsOrState as WorkspaceArgs | undefined;
-            resourceInputs["name"] = args ? args.name : undefined;
-            resourceInputs["notifications"] = args ? args.notifications : undefined;
-            resourceInputs["organizationId"] = args ? args.organizationId : undefined;
-            resourceInputs["regionId"] = args ? args.regionId : undefined;
+            resourceInputs["name"] = args?.name;
+            resourceInputs["notifications"] = args?.notifications;
+            resourceInputs["organizationId"] = args?.organizationId;
+            resourceInputs["regionId"] = args?.regionId;
             resourceInputs["dataResidency"] = undefined /*out*/;
             resourceInputs["workspaceId"] = undefined /*out*/;
         }
@@ -87,21 +87,21 @@ export class Workspace extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Workspace resources.
  */
 export interface WorkspaceState {
-    dataResidency?: pulumi.Input<string>;
+    dataResidency?: pulumi.Input<string | undefined>;
     /**
      * Name of the workspace
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Configures workspace notifications.
      */
-    notifications?: pulumi.Input<inputs.WorkspaceNotifications>;
+    notifications?: pulumi.Input<inputs.WorkspaceNotifications | undefined>;
     /**
      * ID of organization to add workspace to. Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
-    regionId?: pulumi.Input<string>;
-    workspaceId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
+    regionId?: pulumi.Input<string | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -111,14 +111,14 @@ export interface WorkspaceArgs {
     /**
      * Name of the workspace
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Configures workspace notifications.
      */
-    notifications?: pulumi.Input<inputs.WorkspaceNotifications>;
+    notifications?: pulumi.Input<inputs.WorkspaceNotifications | undefined>;
     /**
      * ID of organization to add workspace to. Requires replacement if changed.
      */
-    organizationId?: pulumi.Input<string>;
-    regionId?: pulumi.Input<string>;
+    organizationId?: pulumi.Input<string | undefined>;
+    regionId?: pulumi.Input<string | undefined>;
 }

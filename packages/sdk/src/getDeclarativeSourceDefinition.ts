@@ -7,6 +7,7 @@ import * as utilities from "./utilities";
 export function getDeclarativeSourceDefinition(args: GetDeclarativeSourceDefinitionArgs, opts?: pulumi.InvokeOptions): Promise<GetDeclarativeSourceDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("airbyte:index/getDeclarativeSourceDefinition:getDeclarativeSourceDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -15,6 +16,7 @@ export function getDeclarativeSourceDefinition(args: GetDeclarativeSourceDefinit
  * A collection of arguments for invoking getDeclarativeSourceDefinition.
  */
 export interface GetDeclarativeSourceDefinitionArgs {
+    id: string;
     workspaceId: string;
 }
 
@@ -31,6 +33,7 @@ export interface GetDeclarativeSourceDefinitionResult {
 export function getDeclarativeSourceDefinitionOutput(args: GetDeclarativeSourceDefinitionOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDeclarativeSourceDefinitionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("airbyte:index/getDeclarativeSourceDefinition:getDeclarativeSourceDefinition", {
+        "id": args.id,
         "workspaceId": args.workspaceId,
     }, opts, utilities.getPackage());
 }
@@ -39,5 +42,6 @@ export function getDeclarativeSourceDefinitionOutput(args: GetDeclarativeSourceD
  * A collection of arguments for invoking getDeclarativeSourceDefinition.
  */
 export interface GetDeclarativeSourceDefinitionOutputArgs {
+    id: pulumi.Input<string>;
     workspaceId: pulumi.Input<string>;
 }

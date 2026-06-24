@@ -4,6 +4,7 @@ export declare function getSourceDefinition(args: GetSourceDefinitionArgs, opts?
  * A collection of arguments for invoking getSourceDefinition.
  */
 export interface GetSourceDefinitionArgs {
+    id: string;
     workspaceId: string;
 }
 /**
@@ -22,5 +23,7 @@ export declare function getSourceDefinitionOutput(args: GetSourceDefinitionOutpu
  * A collection of arguments for invoking getSourceDefinition.
  */
 export interface GetSourceDefinitionOutputArgs {
+    id: pulumi.Input<string>;
     workspaceId: pulumi.Input<string>;
 }
+//# sourceMappingURL=getSourceDefinition.d.ts.map
