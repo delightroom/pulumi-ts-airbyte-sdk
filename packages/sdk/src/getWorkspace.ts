@@ -25,10 +25,6 @@ export interface GetWorkspaceArgs {
  */
 export interface GetWorkspaceResult {
     readonly dataResidency: string;
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly name: string;
     readonly notifications: outputs.GetWorkspaceNotifications;
     readonly workspaceId: string;

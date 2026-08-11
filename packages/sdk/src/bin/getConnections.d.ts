@@ -16,10 +16,6 @@ export interface GetConnectionsArgs {
  */
 export interface GetConnectionsResult {
     readonly datas: outputs.GetConnectionsData[];
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly includeDeleted?: boolean;
     readonly limit?: number;
     readonly next: string;

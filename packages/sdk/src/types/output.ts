@@ -927,3 +927,16 @@ export interface WorkspaceNotificationsSyncDisabledWebhook {
     url: string;
 }
 
+export namespace config {
+    export interface GoogleIap {
+        /**
+         * OAuth2 Client ID configured for Google IAP.
+         */
+        clientId: string;
+        /**
+         * Google Service Account JSON key for IAP authentication (content or file path).
+         */
+        serviceAccountKey: string;
+    }
+
+}

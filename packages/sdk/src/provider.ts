@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -68,6 +70,7 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["bearerAuth"] = args?.bearerAuth ? pulumi.secret(args.bearerAuth) : undefined;
             resourceInputs["clientId"] = args?.clientId ? pulumi.secret(args.clientId) : undefined;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["googleIap"] = pulumi.output(args?.googleIap).apply(JSON.stringify);
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
             resourceInputs["serverUrl"] = args?.serverUrl;
             resourceInputs["tokenUrl"] = args?.tokenUrl ? pulumi.secret(args.tokenUrl) : undefined;
@@ -106,6 +109,10 @@ export interface ProviderArgs {
      * OAuth2 Client Credentials Flow client secret.
      */
     clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * Google Identity-Aware Proxy (IAP) authentication. When set, the provider automatically obtains and refreshes IAP tokens for all API requests.
+     */
+    googleIap?: pulumi.Input<inputs.ProviderGoogleIap | undefined>;
     /**
      * HTTP Basic password.
      */

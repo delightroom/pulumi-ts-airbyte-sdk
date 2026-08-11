@@ -71,6 +71,7 @@ class Provider extends pulumi.ProviderResource {
             resourceInputs["bearerAuth"] = args?.bearerAuth ? pulumi.secret(args.bearerAuth) : undefined;
             resourceInputs["clientId"] = args?.clientId ? pulumi.secret(args.clientId) : undefined;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["googleIap"] = pulumi.output(args?.googleIap).apply(JSON.stringify);
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
             resourceInputs["serverUrl"] = args?.serverUrl;
             resourceInputs["tokenUrl"] = args?.tokenUrl ? pulumi.secret(args.tokenUrl) : undefined;

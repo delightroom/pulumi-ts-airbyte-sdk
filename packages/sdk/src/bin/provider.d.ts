@@ -1,4 +1,5 @@
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
 /**
  * The provider type for the airbyte package. By default, resources use package-wide configuration
  * settings, however an explicit `Provider` instance may be created and passed during resource
@@ -70,6 +71,10 @@ export interface ProviderArgs {
      * OAuth2 Client Credentials Flow client secret.
      */
     clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * Google Identity-Aware Proxy (IAP) authentication. When set, the provider automatically obtains and refreshes IAP tokens for all API requests.
+     */
+    googleIap?: pulumi.Input<inputs.ProviderGoogleIap | undefined>;
     /**
      * HTTP Basic password.
      */

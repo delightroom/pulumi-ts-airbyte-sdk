@@ -28,10 +28,6 @@ export interface GetConnectionResult {
     readonly connectionId: string;
     readonly createdAt: number;
     readonly destinationId: string;
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly name: string;
     readonly namespaceDefinition: string;
     readonly namespaceFormat: string;

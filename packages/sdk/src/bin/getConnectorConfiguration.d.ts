@@ -24,10 +24,6 @@ export interface GetConnectorConfigurationResult {
     readonly connectorVersion?: string;
     readonly definitionId: string;
     readonly dockerImageTag: string;
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly ignoreErrors?: boolean;
 }
 export declare function getConnectorConfigurationOutput(args: GetConnectorConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetConnectorConfigurationResult>;

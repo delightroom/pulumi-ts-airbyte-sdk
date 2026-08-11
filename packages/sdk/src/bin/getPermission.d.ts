@@ -10,10 +10,6 @@ export interface GetPermissionArgs {
  * A collection of values returned by getPermission.
  */
 export interface GetPermissionResult {
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly organizationId: string;
     readonly permissionId: string;
     readonly permissionType: string;

@@ -824,4 +824,16 @@ export interface WorkspaceNotificationsSyncDisabledWebhook {
     enabled: boolean;
     url: string;
 }
+export declare namespace config {
+    interface GoogleIap {
+        /**
+         * OAuth2 Client ID configured for Google IAP.
+         */
+        clientId: string;
+        /**
+         * Google Service Account JSON key for IAP authentication (content or file path).
+         */
+        serviceAccountKey: string;
+    }
+}
 //# sourceMappingURL=output.d.ts.map

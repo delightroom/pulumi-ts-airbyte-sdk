@@ -29,10 +29,6 @@ export interface GetSourceResult {
     readonly configuration: string;
     readonly createdAt: number;
     readonly definitionId: string;
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly includeSecretCoordinates?: boolean;
     readonly name: string;
     readonly resourceAllocation: outputs.GetSourceResourceAllocation;

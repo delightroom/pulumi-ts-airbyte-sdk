@@ -124,11 +124,11 @@ async function callAsync(tok, props, res, opts) {
 async function getPackage() {
     return runtime.registerPackage({
         baseProviderName: "terraform-provider",
-        baseProviderVersion: "1.1.4",
+        baseProviderVersion: "1.3.0",
         baseProviderDownloadUrl: "",
         packageName: "airbyte",
-        packageVersion: "1.2.0",
-        base64Parameter: "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2FpcmJ5dGVocS9haXJieXRlIiwidmVyc2lvbiI6IjEuMi4wIn19",
+        packageVersion: "1.3.0",
+        base64Parameter: "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2FpcmJ5dGVocS9haXJieXRlIiwidmVyc2lvbiI6IjEuMy4wIn19",
     });
 }
 //# sourceMappingURL=utilities.js.map

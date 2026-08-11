@@ -1,3 +1,4 @@
+import * as outputs from "../types/output";
 /**
  * HTTP Bearer.
  */
@@ -10,6 +11,10 @@ export declare const clientId: string | undefined;
  * OAuth2 Client Credentials Flow client secret.
  */
 export declare const clientSecret: string | undefined;
+/**
+ * Google Identity-Aware Proxy (IAP) authentication. When set, the provider automatically obtains and refreshes IAP tokens for all API requests.
+ */
+export declare const googleIap: outputs.config.GoogleIap | undefined;
 /**
  * HTTP Basic password.
  */

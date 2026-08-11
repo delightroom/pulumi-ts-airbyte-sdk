@@ -205,6 +205,16 @@ export interface DestinationResourceAllocationJobSpecificResourceRequirements {
     memoryLimit?: pulumi.Input<string | undefined>;
     memoryRequest?: pulumi.Input<string | undefined>;
 }
+export interface ProviderGoogleIap {
+    /**
+     * OAuth2 Client ID configured for Google IAP.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Google Service Account JSON key for IAP authentication (content or file path).
+     */
+    serviceAccountKey: pulumi.Input<string>;
+}
 export interface SourceResourceAllocation {
     /**
      * optional resource requirements to run workers (blank for unbounded allocations)
@@ -365,5 +375,7 @@ export interface WorkspaceNotificationsSyncDisabledWarningWebhook {
 export interface WorkspaceNotificationsSyncDisabledWebhook {
     enabled?: pulumi.Input<boolean | undefined>;
     url?: pulumi.Input<string | undefined>;
+}
+export declare namespace config {
 }
 //# sourceMappingURL=input.d.ts.map

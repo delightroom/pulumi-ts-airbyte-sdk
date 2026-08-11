@@ -17,10 +17,6 @@ export interface GetDestinationResult {
     readonly definitionId: string;
     readonly destinationId: string;
     readonly destinationType: string;
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly includeSecretCoordinates?: boolean;
     readonly name: string;
     readonly resourceAllocation: outputs.GetDestinationResourceAllocation;

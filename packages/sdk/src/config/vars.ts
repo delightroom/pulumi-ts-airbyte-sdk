@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 declare var exports: any;
@@ -36,6 +38,17 @@ export declare const clientSecret: string | undefined;
 Object.defineProperty(exports, "clientSecret", {
     get() {
         return __config.get("clientSecret");
+    },
+    enumerable: true,
+});
+
+/**
+ * Google Identity-Aware Proxy (IAP) authentication. When set, the provider automatically obtains and refreshes IAP tokens for all API requests.
+ */
+export declare const googleIap: outputs.config.GoogleIap | undefined;
+Object.defineProperty(exports, "googleIap", {
+    get() {
+        return __config.getObject<outputs.config.GoogleIap>("googleIap");
     },
     enumerable: true,
 });

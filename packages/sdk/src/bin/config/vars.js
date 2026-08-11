@@ -55,6 +55,12 @@ Object.defineProperty(exports, "clientSecret", {
     },
     enumerable: true,
 });
+Object.defineProperty(exports, "googleIap", {
+    get() {
+        return __config.getObject("googleIap");
+    },
+    enumerable: true,
+});
 Object.defineProperty(exports, "password", {
     get() {
         return __config.get("password");
